@@ -2,6 +2,7 @@
 
 Application web de clôture de caisse quotidienne pour une pharmacie. Le soir, le **caissier** saisit ce qu'il a encaissé (espèces, Wave, Orange Money, carte) **sans voir les ventes du système**. Le **titulaire** compare ensuite l'attendu et l'encaissé, valide chaque clôture et retrouve dans l'historique les journées qui posent problème.
 
+- **Essayer en ligne, sans rien installer :** https://fatimacamara015-dev.github.io/cloture-caisse/ (les données restent dans votre navigateur).
 - La spec complète (problème, hypothèses confirmées, décisions, critères d'acceptation) est dans [`docs/spec.md`](docs/spec.md).
 - La vérification des 20 critères d'acceptation est dans [`docs/verification.md`](docs/verification.md).
 
@@ -18,6 +19,8 @@ npm run lint     # analyse statique (oxlint)
 ```
 
 Il n'y a pas de backend : les données sont stockées dans le navigateur (`localStorage`).
+
+**Publication.** Le workflow `.github/workflows/pages.yml` lance les tests, le lint et le build sur chaque pull request, puis publie `dist/` sur GitHub Pages à chaque fusion dans `main`. Le chemin `/cloture-caisse/` est défini dans `vite.config.ts` pour le build et pour `npm run preview`, qui reproduit donc la version en ligne.
 
 ## Essayer l'application
 
