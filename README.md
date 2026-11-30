@@ -27,7 +27,8 @@ Il n'y a pas de backend : les données sont stockées dans le navigateur (`local
 1. **Choisir le rôle** sur la page d'accueil (« Qui êtes-vous ? ») : *caissier* ou *titulaire*. Il n'y a pas d'authentification ; « Changer de rôle », dans l'en-tête, ramène à l'accueil.
 2. **Côté caissier**, saisir les 4 montants du jour, relire le récapitulatif, puis confirmer. La clôture est alors verrouillée.
 3. **Côté titulaire**, la clôture du jour apparaît en tête de l'historique, « à valider ». Un clic sur la ligne ouvre le détail (attendu / encaissé / écart) ; « Valider et ouvrir la suivante à valider » permet d'enchaîner les validations. Deux façons de corriger une erreur signalée par le caissier, toujours avec un motif obligatoire : « Modifier les montants » change la clôture (badge « Modifiée »), « Ajouter une correction » ajoute une ligne à côté sans toucher la clôture d'origine, même validée (badge « Corrigée », écart corrigé). Tout est conservé dans l'historique de la journée.
-4. Le lien **« Réinitialiser »**, en bas de page, efface tout et recharge le jeu de démonstration.
+4. L'onglet **« Analyse »** de l'espace titulaire donne 4 indicateurs clés (encaissé, écart net, journées sans écart, écart moyen), comparés à la période précédente, et 4 graphiques (manques et excédents par jour, encaissements par jour et par moyen, répartition des encaissements, écarts par moyen). Un encadré « À retenir » résume les constats clés (plus gros manque, moyen qui concentre les écarts, jour le plus calme) ; un clic sur une journée d'un graphique ouvre son détail, un clic sur un moyen filtre la liste. Les graphiques sont dessinés en SVG, sans librairie, avec un tableau « Voir les données » sous chacun.
+5. Le lien **« Réinitialiser »**, en bas de page, efface tout et recharge le jeu de démonstration.
 
 **Données de démonstration.** On part du principe que la pharmacie fonctionne déjà. À la première ouverture de l'espace titulaire, l'app charge 60 journées ouvrées passées (fermée le dimanche). Les 10 plus récentes sont écrites à la main pour couvrir les cas réels : aucun écart, erreur de monnaie, billet manquant, paiement Wave saisi en espèces, paiement jamais reçu, client ayant payé deux fois. Les autres sont générées de façon déterministe. La journée du jour reste libre pour la saisie du caissier.
 
@@ -74,11 +75,12 @@ Ce masquage n'est pas une sécurité : les ventes restent dans le même navigate
 
 ## Tests
 
-Les 101 tests Vitest couvrent :
+Les 111 tests Vitest couvrent :
 
 - **Le calcul :** écarts par ligne, total des écarts, total net, types Manque / Excédent / Mixte, absence de tolérance (25 FCFA).
 - **La saisie :** espaces, 0, champs vides, négatifs, décimaux et non numériques ; lettres filtrées à la frappe.
 - **Le stockage :** une seule clôture par jour, validation horodatée, modification par le titulaire (motif obligatoire, réouverture d'une clôture validée, historique avant/après), lecture des anciennes données, tolérance aux données corrompues.
+- **L'analyse :** encaissé corrigé par jour, indicateurs, période précédente, répartition et écarts par moyen, constats « À retenir », tendances, graduations des axes.
 - **Les corrections exceptionnelles :** motif obligatoire, montant non nul, écart corrigé, clôture d'origine et statut inchangés, filtres.
 - **L'historique :** filtres combinés, OU entre moyens de paiement, bornes des périodes, trois tris, vue d'ensemble, état vide, nombre de filtres actifs, navigation précédente / suivante / suivante à valider.
 - **Les données de démo :** 60 journées sans dimanche, journées écrites à la main, montants multiples de 5.
