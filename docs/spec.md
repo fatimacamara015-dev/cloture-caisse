@@ -80,6 +80,27 @@ Le besoin : trouver vite **ce qui reste à traiter** et **ce qui pose problème*
 - **Panneau de détail** (au clic sur une ligne) : voir « États par écran ».
 - **Téléphone :** les filtres sont repliés derrière un bouton « Filtres » (avec le nombre de filtres actifs) et passent l'un sous l'autre une fois ouverts ; le tableau défile horizontalement, avec la date figée à gauche et une indication pour faire glisser ; le panneau de détail occupe tout l'écran.
 
+## Analyse de l'activité
+Un onglet **« Analyse »**, à côté de « Liste des clôtures », aide le titulaire à lire l'activité de la période. Il utilise les mêmes filtres (période, statut, type d'écart, moyens, ajustements) que la liste : les chiffres concordent toujours. La vue d'ensemble en cartes reste propre à la liste ; l'analyse a ses propres indicateurs.
+
+- **Contexte :** une ligne rappelle la période analysée, le nombre de journées et la période de comparaison (« Du 01/11 au 30/11 · 24 journées · comparaison avec les 30 jours précédents »).
+- **À retenir :** deux à trois constats calculés automatiquement, avec un lien d'action : le plus gros manque de la période (« Ouvrir la journée »), le moyen de paiement qui concentre au moins 40 % des écarts (« Voir ces journées »), le jour de la semaine le plus calme (au moins 10 % sous la moyenne, avec au moins 2 journées par jour comparé). Sans aucun écart, un constat positif le dit.
+
+- **4 indicateurs clés**, chacun comparé à la période précédente de même durée (les 7 ou 30 jours précédents, l'année précédente, ou la période personnalisée décalée), avec les mêmes autres filtres :
+  - *Encaissé* (corrections comprises) et l'attendu ; la comparaison porte sur la moyenne par journée, car les deux périodes n'ont pas forcément le même nombre de journées. C'est un indicateur d'activité : sa variation est affichée sans jugement.
+  - *Écart net* (encaissé − attendu) : « plus proche de 0 » est une amélioration.
+  - *Journées sans écart* (part, et « 10 sur 24 ») : variation en points.
+  - *Écart moyen par journée* (total des écarts ÷ journées) : une baisse est une amélioration.
+  La flèche suit le sens de la variation ; la couleur (vert / rouge) dit si c'est une amélioration, doublée d'un texte pour les lecteurs d'écran. Sans données sur la période précédente, aucune comparaison n'est affichée. Chaque indicateur (sauf « Journées sans écart », valeur oui/non par journée) porte une petite courbe de son évolution jour par jour (masquée sur téléphone).
+- **4 graphiques**, regroupés en deux sections (« Jour par jour », « Par moyen de paiement ») :
+  - *Manques et excédents par jour* : colonnes de part et d'autre de 0 (manques en rouge sous la ligne, excédents en bleu au-dessus) ;
+  - *Encaissements par jour* : colonnes empilées par moyen de paiement ;
+  - *Répartition des encaissements* : barre segmentée (part de chaque moyen) et montant par moyen ;
+  - *Écarts par moyen de paiement* : manques à gauche, excédents à droite, du moyen le plus touché au moins touché.
+- **Aller au détail :** un clic (ou Entrée au clavier) sur une journée d'un graphique jour par jour ouvre son panneau de détail ; un clic sur un moyen de paiement dans « Écarts par moyen » affiche la liste filtrée sur les journées en écart sur ce moyen.
+- **Corrections :** les graphiques et indicateurs utilisent l'écart corrigé et l'encaissé corrigé ; le nombre de journées corrigées est signalé.
+- **Lisibilité et accessibilité :** une légende pour chaque graphique à plusieurs séries ; infobulle au survol, au toucher et au clavier (flèches gauche/droite) ; un tableau « Voir les données » sous chaque graphique, pour que rien ne soit lisible seulement au survol ; couleurs des moyens de paiement validées (contraste, distinction pour les daltoniens), reprises par les pastilles de l'écran caissier.
+
 ## Modifications et historique
 - **Qui modifie :** seul le titulaire. Une clôture soumise n'est jamais modifiable par le caissier ; en cas d'erreur, il prévient le titulaire hors de l'application (cohérent avec la justification des écarts hors de l'app). Il n'y a pas de demande de modification ni de renvoi au caissier dans la v1.
 - **Comment :** depuis le détail d'une clôture, « Modifier les montants » ouvre les 4 montants encaissés préremplis, avec l'écart recalculé pendant la saisie. Un motif est obligatoire, et au moins un montant doit changer.
@@ -150,6 +171,12 @@ Le besoin : trouver vite **ce qui reste à traiter** et **ce qui pose problème*
 27. Étant donné une journée validée, quand le titulaire ajoute une correction, alors elle reste « validée ».
 28. Étant donné une correction sans montant, avec un montant nul ou sans motif, alors l'ajout est bloqué avec un message.
 29. Étant donné une correction, alors le total des écarts, le type d'écart, les filtres et la vue d'ensemble utilisent l'écart corrigé, et l'historique de la journée affiche la ligne (date, heure, motif, montant).
+30. Étant donné l'onglet « Analyse », alors 4 indicateurs et 4 graphiques s'affichent, calculés sur les mêmes journées filtrées que la liste.
+31. Étant donné une période précédente avec des données, alors chaque indicateur affiche sa variation, avec une flèche qui suit le sens de la variation et une couleur qui dit s'il s'agit d'une amélioration (l'encaissé étant comparé par journée, sans jugement).
+32. Étant donné un graphique, alors un tableau « Voir les données » donne les mêmes valeurs, et l'infobulle s'obtient au survol comme au clavier.
+33. Étant donné une journée corrigée, alors les graphiques utilisent l'écart corrigé.
+34. Étant donné l'onglet « Analyse », alors l'encadré « À retenir » donne le plus gros manque de la période avec un lien qui ouvre la journée.
+35. Étant donné un graphique jour par jour, quand le titulaire clique sur une journée (ou appuie sur Entrée), alors son détail s'ouvre ; quand il clique sur un moyen dans « Écarts par moyen », alors la liste s'affiche filtrée sur ce moyen.
 
 ## Ce que je ne fais pas, et pourquoi
 - **Justification ou commentaire dans l'app :** la justification se fait hors de l'app (confirmé). Le motif d'une modification n'en est pas une : il explique pourquoi les montants ont changé, pour la traçabilité.

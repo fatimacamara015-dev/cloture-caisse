@@ -5,7 +5,7 @@ Chaque critère de [`spec.md`](spec.md) a été vérifié de deux façons :
 - **Test automatique** (Vitest, `npm test`) : la règle est testée sans navigateur. Ces tests ne dépendent pas de la date du jour.
 - **Interface** : le critère a été rejoué dans un navigateur (Chromium, 1280 px), en partant chaque fois d'un stockage vide et en suivant le vrai parcours (saisie côté caissier, puis contrôle côté titulaire). Pour les critères 2 et 4, les ventes du jour ont été fixées aux valeurs de la spec avant la saisie.
 
-Vérification faite le lundi 30/11/2026, puis refaite après les améliorations d'interface, l'ajout des modifications et des corrections exceptionnelles par le titulaire : **29 critères sur 29 réussis dans l'interface**, aucune erreur JavaScript. 101 tests automatiques, build et lint sans erreur.
+Vérification faite le lundi 30/11/2026. Critères 1 à 29 : rejoués dans l'interface avant l'ajout de l'onglet « Analyse » (29/29) ; après cet ajout, la liste, la saisie et la validation ont été revérifiées par un parcours complet. Critères 30 à 35 : vérifiés dans l'interface après l'ajout de l'analyse et sa reprise UX/UI. 111 tests automatiques, build et lint sans erreur.
 
 | # | Critère | Test automatique | Constaté dans l'interface |
 |---|---|---|---|
@@ -38,6 +38,12 @@ Vérification faite le lundi 30/11/2026, puis refaite après les améliorations 
 | 27 | Correction sur une journée validée → reste validée | `titulaire/historique.test.ts` | 20/11 : toujours « Validée le … », pas de bouton de validation |
 | 28 | Correction sans montant, nulle ou sans motif → bloquée | `titulaire/correctionsStore.test.ts` | « Saisissez le montant… », « Le montant doit être supérieur à 0. », « Indiquez le motif… » |
 | 29 | Écart corrigé utilisé partout + ligne dans l'historique | `titulaire/historique.test.ts` | 25/11 : type et total « – », espèces « corrigé » ; avec écart 14 → 13, manques −22 575 → −20 575 ; événement daté avec motif |
+| 30 | Onglet « Analyse » : 4 indicateurs, 4 graphiques, mêmes filtres | `titulaire/analyse.test.ts` | 30 derniers jours : encaissé 18 965 610 FCFA, écart net −2 700, 42 % de journées sans écart, écart moyen 1 769 ; filtre sans résultat → même message que la liste |
+| 31 | Variation vs période précédente, flèche = sens, couleur = jugement | `titulaire/analyse.test.ts` (période précédente) | « ▲ +9 % » en rouge pour l'écart moyen, « ▼ −3 % par journée » neutre pour l'encaissé ; aucune comparaison en « Année » (pas de données 2025) |
+| 32 | Tableau « Voir les données » et infobulle au clavier | — (affichage) | 24 lignes dans le tableau ; flèche gauche → « ven. 27/11/2026 −2 000 manques +2 000 excédents » |
+| 33 | Graphiques sur l'écart corrigé | `titulaire/analyse.test.ts` | Période « Année » : « Écarts corrigés pour 1 journée » dans le sous-titre ; le 31/10 apparaît « (corrigé) » sans écart dans le tableau des données |
+| 34 | « À retenir » : plus gros manque avec lien | `titulaire/analyse.test.ts` (constats) | 30 derniers jours : « Plus gros manque : −10 000 FCFA le 20/11, surtout en Wave » ; « Ouvrir la journée » ouvre le 20/11 |
+| 35 | Clic sur une journée → détail ; clic sur un moyen → liste filtrée | — (interaction) | Clic sur la colonne du 20/11 et Entrée au clavier ouvrent le détail ; clic sur « Wave » → onglet Liste, filtre « Wave », 5 journées |
 
 ## Affichage sur téléphone
 
