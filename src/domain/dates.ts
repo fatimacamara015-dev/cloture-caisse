@@ -33,3 +33,9 @@ export function formaterDateHeure(iso: string): string {
   const heure = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(d)
   return `${date} à ${heure}`
 }
+
+/** « 28/11 » */
+export function formaterJourCourt(date: DateJour): string {
+  const [, m, j] = date.split('-')
+  return `${j}/${m}`
+}
