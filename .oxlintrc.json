@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  },
+  "overrides": [
+    {
+      "files": ["src/caissier/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/titulaire", "**/titulaire/**", "**/ventes*", "**/domain/ecarts*"],
+                "message": "L'espace caissier ne doit jamais accéder aux ventes du système ni aux écarts."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
